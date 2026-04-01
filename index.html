@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBE İnteraktif Materyaller — Biportal Endoskopik Lomber Diskektomi</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0a1628 0%, #0f1f35 100%);
+            color: #e0e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .container { max-width: 900px; width: 100%; }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        .meta { font-size: 13px; color: #8098b0; line-height: 1.6; }
+        .meta strong { color: #a0b8d0; }
+        .cards { display: flex; flex-direction: column; gap: 16px; }
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(15, 31, 53, 0.8);
+            border: 1px solid #1a3a5f;
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: #00d4ff;
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+        }
+        .card-num {
+            flex-shrink: 0;
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, #00d4ff, #006f99);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; font-weight: 800; color: #0a1628;
+        }
+        .card-body { flex: 1; }
+        .card-title { font-size: 17px; font-weight: 700; color: #00d4ff; margin-bottom: 4px; }
+        .card-desc { font-size: 13px; color: #8098b0; line-height: 1.5; }
+        .card-slide {
+            flex-shrink: 0;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 8px;
+            padding: 8px 14px;
+            text-align: center;
+        }
+        .card-slide-num { font-size: 18px; font-weight: 800; color: #00ff88; }
+        .card-slide-label { font-size: 9px; color: #50aa78; text-transform: uppercase; letter-spacing: 0.5px; }
+        footer {
+            text-align: center; margin-top: 40px;
+            padding-top: 20px; border-top: 1px solid #1a2f4f;
+            color: #4a6a8a; font-size: 11px; line-height: 1.6;
+        }
+        @media (max-width: 600px) {
+            .card { flex-wrap: wrap; }
+            .card-slide { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Biportal Endoskopik Lomber Diskektomi</h1>
+            <h1 style="font-size: 20px;">İnteraktif Sunum Materyalleri</h1>
+            <div class="meta">
+                <strong>Konuşmacı:</strong> Ali Kaplan, MD<br>
+                <strong>Etkinlik:</strong> Minimal İnvaziv Spinal Cerrahi Kursu — 5 Nisan 2026<br>
+                <strong>Yer:</strong> İstanbul Aydın Üniversitesi, Medical Park VM Florya Hastanesi
+            </div>
+        </header>
+
+        <div class="cards">
+            <a class="card" href="portal_yerlesim_rehberi.html">
+                <div class="card-num">1</div>
+                <div class="card-body">
+                    <div class="card-title">Portal Yerleşim Rehberi</div>
+                    <div class="card-desc">L4-L5 posterior görünüm üzerinde IELD, TELD ve UBE portal noktalarının interaktif karşılaştırması. Tıklanabilir portal noktaları ve triangülasyon animasyonu.</div>
+                </div>
+                <div class="card-slide">
+                    <div class="card-slide-label">Slayt</div>
+                    <div class="card-slide-num">3</div>
+                    <div class="card-slide-label">sonrası</div>
+                </div>
+            </a>
+
+            <a class="card" href="cerrahi_adim_dashboard.html">
+                <div class="card-num">2</div>
+                <div class="card-body">
+                    <div class="card-title">Cerrahi Adım Dashboard</div>
+                    <div class="card-desc">6 adımlı cerrahi prosedür. Her adımda açıklama, pearl, pitfall ve uniportal karşılaştırması. Video placeholder alanları mevcut.</div>
+                </div>
+                <div class="card-slide">
+                    <div class="card-slide-label">Slayt</div>
+                    <div class="card-slide-num">4</div>
+                    <div class="card-slide-label">sonrası</div>
+                </div>
+            </a>
+
+            <a class="card" href="teknik_karsilastirma_matrisi.html">
+                <div class="card-num">3</div>
+                <div class="card-body">
+                    <div class="card-title">Üç Teknik Karşılaştırma Matrisi</div>
+                    <div class="card-desc">IELD vs TELD vs UBE — 14 parametrelik detaylı matris. Hover'da açıklamalar, UBE sütunu vurgulu. Endikasyon rehberi dahil.</div>
+                </div>
+                <div class="card-slide">
+                    <div class="card-slide-label">Slayt</div>
+                    <div class="card-slide-num">5</div>
+                    <div class="card-slide-label">sonrası</div>
+                </div>
+            </a>
+
+            <a class="card" href="outcome_dashboard.html">
+                <div class="card-num">4</div>
+                <div class="card-body">
+                    <div class="card-title">Outcome Dashboard</div>
+                    <div class="card-desc">Nüks oranları, öğrenme eğrisi, VAS/ODI değişim ve komplikasyon profili. Chart.js ile 4 panelli klinik sonuç gösterge paneli.</div>
+                </div>
+                <div class="card-slide">
+                    <div class="card-slide-label">Slayt</div>
+                    <div class="card-slide-num">6</div>
+                    <div class="card-slide-label">sonrası</div>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            Minimal İnvaziv Spinal Cerrahi Kursu — Endoskopik Lomber Cerrahi<br>
+            Uluslararası Omurga Derneği | 5 Nisan 2026 | İstanbul
+        </footer>
+    </div>
+</body>
+</html>

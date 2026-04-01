@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerrahi Adım Dashboard — UBE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1628 0%, #0f1f35 100%);
+            color: #e0e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #00d4ff;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #a0b0c0;
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 30px;
+            min-height: 650px;
+        }
+
+        .left-panel {
+            flex: 0 1 28%;
+            background: rgba(10, 22, 40, 0.8);
+            border: 1px solid #1a3a5f;
+            border-radius: 10px;
+            padding: 25px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 30px;
+            bottom: 30px;
+            width: 2px;
+            background: linear-gradient(180deg, #00d4ff 0%, #00ff88 100%);
+        }
+
+        .step-item {
+            position: relative;
+            padding: 15px 0 15px 65px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            padding-left: 65px;
+            padding-right: 10px;
+        }
+
+        .step-item:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .step-item.active {
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .step-number {
+            position: absolute;
+            left: 8px;
+            top: 12px;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #00d4ff, #006f99);
+            border: 2px solid #0a1628;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            color: #0a1628;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active .step-number {
+            background: linear-gradient(135deg, #00ff88, #00aa55);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            transform: scale(1.15);
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.1);
+        }
+
+        .step-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #b0b8c0;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active .step-name {
+            color: #00ff88;
+            font-weight: 700;
+        }
+
+        .progress-info {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #1a3a5f;
+            text-align: center;
+            font-size: 11px;
+            color: #707880;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 2px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-content {
+            background: rgba(10, 22, 40, 0.8);
+            border: 1px solid #1a3a5f;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .step-content.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-content-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1a3a5f;
+            padding-bottom: 15px;
+        }
+
+        .content-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .section-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #c0c8d0;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 30, 60, 0.5));
+            border: 2px dashed #1a3a5f;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-placeholder:hover {
+            background: linear-gradient(135deg, rgba(0, 50, 100, 0.5), rgba(0, 50, 100, 0.5));
+            border-color: #00d4ff;
+        }
+
+        .video-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .video-text {
+            font-size: 12px;
+            color: #707880;
+        }
+
+        .pearl-box {
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 4px solid #00ff88;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+        }
+
+        .pearl-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #00ff88;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .pearl-text {
+            font-size: 12px;
+            color: #b0c8a0;
+            line-height: 1.5;
+        }
+
+        .pitfall-box {
+            background: rgba(255, 100, 100, 0.05);
+            border-left: 4px solid #ff6464;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+        }
+
+        .pitfall-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #ff6464;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .pitfall-text {
+            font-size: 12px;
+            color: #d0a0a0;
+            line-height: 1.5;
+        }
+
+        .comparison-box {
+            background: rgba(0, 150, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+        }
+
+        .comparison-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .comparison-label::before {
+            content: "⚔";
+            font-size: 12px;
+        }
+
+        .comparison-text {
+            font-size: 12px;
+            color: #a0c8e0;
+            line-height: 1.5;
+        }
+
+        .description-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #1a3a5f;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #1a3a5f;
+            color: #707880;
+            font-size: 11px;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .left-panel {
+                flex: 1;
+                min-height: auto;
+            }
+
+            .timeline {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .timeline::before {
+                display: none;
+            }
+
+            .step-item {
+                padding: 12px 10px;
+            }
+
+            .step-number {
+                position: relative;
+                left: auto;
+                top: auto;
+                margin-bottom: 8px;
+            }
+
+            .step-name {
+                font-size: 11px;
+            }
+
+            .progress-info {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .step-content {
+                padding: 20px;
+            }
+
+            .step-content-title {
+                font-size: 16px;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .step-item {
+                padding: 10px 0 10px 50px;
+            }
+
+            .section-title {
+                font-size: 11px;
+            }
+
+            .section-text {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cerrahi Adım Dashboard</h1>
+            <p class="subtitle">Biportal Endoskopik Lumbal Diskektomi (UBE) — 6 Temel Cerrahi Adım</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="left-panel">
+                <div class="panel-title">Cerrahi Adımlar</div>
+                <div class="timeline">
+                    <div class="step-item active" data-step="0">
+                        <div class="step-number">1</div>
+                        <div class="step-name">İnsizyonlar ve Trokar Yerleşimi</div>
+                    </div>
+                    <div class="step-item" data-step="1">
+                        <div class="step-number">2</div>
+                        <div class="step-name">Sürekli İrrigasyon Sistemi Kurulumu</div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">3</div>
+                        <div class="step-name">Yumuşak Doku Debridmanı</div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">4</div>
+                        <div class="step-name">Ligamentum Flavum Açılması</div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">5</div>
+                        <div class="step-name">Sinir Kökü İdentifikasyonu</div>
+                    </div>
+                    <div class="step-item" data-step="5">
+                        <div class="step-number">6</div>
+                        <div class="step-name">Disk Fragmanının Çıkarılması</div>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div id="progressText">Adım 1 / 6</div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <!-- Step 1 -->
+                <div class="step-content active">
+                    <div class="step-content-title">1. İnsizyonlar ve Trokar Yerleşimi</div>
+
+                    <div class="video-placeholder">
+                        <div class="video-icon">🎬</div>
+                        <div class="video-text">Video Ekleyin</div>
+                    </div>
+
+                    <div class="description-box">
+                        <div class="section-title">Açıklama</div>
+                        <div class="section-text">
+                            Yaklaşık 8 mm'lik iki ayrı insizyon, 2-3 cm mesafe ile yapılır. C-arm ile interlaminar pencere lokalize edilir. Bir portal viewing endoskopuna, diğeri çalışma enstrümanlarına ayrılır.
+                        </div>
+                    </div>
+
+                    <div class="pearl-box">
+                        <div class="pearl-label">💡 Pearl</div>
+                        <div class="pearl-text">Toplam cilt hasarı uniportaldan sadece ~6 mm fazla. İki insizyon minimal invazivlik artışı ile maksimum ergonomi kazanımı sağlar.</div>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-label">⚠ Pitfall</div>
+                        <div class="pitfall-text">İnsizyonlar arası mesafe çok dar olursa triangülasyon açısı daralır. İdealde 2-3 cm mesafe korumak önemlidir. Çok geniş yapılırsa enstrüman hareketi zorlaşır.</div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-label">Uniportal'den Farkı</div>
+                        <div class="comparison-text">İki insizyon yapılıyor ama toplam invazivlik minimal artış gösterir. Buna karşılık ergonomi ve retraksiyon açıları önemli ölçüde gelişir.</div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-content">
+                    <div class="step-content-title">2. Sürekli İrrigasyon Sistemi Kurulumu</div>
+
+                    <div class="video-placeholder">
+                        <div class="video-icon">🎬</div>
+                        <div class="video-text">Video Ekleyin</div>
+                    </div>
+
+                    <div class="description-box">
+                        <div class="section-title">Açıklama</div>
+                        <div class="section-text">
+                            Normal salin ile sürekli irrigasyon başlatılır. Viewing portaldan irrigasyon giriş, working portaldan çıkış yapılır. Akış hızı ve basınç ayarı kritik öneme sahiptir. İrrigasyon basıncı 30 mmHg'yı aşmamalıdır.
+                        </div>
+                    </div>
+
+                    <div class="pearl-box">
+                        <div class="pearl-label">💡 Pearl</div>
+                        <div class="pearl-text">Salin akışı = görüntü kalitesi. Bulanıklık veya görüş bozulması durumunda ilk kontrol irrigasyon basıncıdır. Düşük basınçta akış, yüksek basınçta kanama kontrol edilir.</div>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-label">⚠ Pitfall</div>
+                        <div class="pitfall-text">İrrigasyon basıncı 30 mmHg'yı aşarsa epidural basınç artışı riski oluşur. Aşırı basınç postop ağrı, şişlik ve komplikasyonlara yol açabilir.</div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-label">Uniportal'den Farkı</div>
+                        <div class="comparison-text">Çıkış portalı ayrı olduğu için akış daha kontrollü. Uniportal'de çıkış alanı daraldığında basınç artma eğilimi yüksek; UBE'de bu problem minimize edilir.</div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-content">
+                    <div class="step-content-title">3. Yumuşak Doku Debridmanı ve Laminanın Tanınması</div>
+
+                    <div class="video-placeholder">
+                        <div class="video-icon">🎬</div>
+                        <div class="video-text">Video Ekleyin</div>
+                    </div>
+
+                    <div class="description-box">
+                        <div class="section-title">Açıklama</div>
+                        <div class="section-text">
+                            Yumuşak dokular (fasya, kas) temizlenir, lamina ve interlaminar pencere ortaya konur. Familiar anatomy olduğu için mikrocerrahi deneyimi doğrudan transfer edilir. Posterior landmarklar net şekilde tanınır.
+                        </div>
+                    </div>
+
+                    <div class="pearl-box">
+                        <div class="pearl-label">💡 Pearl</div>
+                        <div class="pearl-text">Posterior anatomi kullanıldığı için mikrocerrahi deneyimi doğrudan transfer edilir. Cerrah için tanıdık landmarklar olması learning curve'u kısaltır.</div>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-label">⚠ Pitfall</div>
+                        <div class="pitfall-text">Yetersiz debridman → lamina kenarları net görülemez → yanlış seviye riski. Çok agresif debridman ise faset eklem veya ek doku hasarına neden olur.</div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-label">Uniportal'den Farkı</div>
+                        <div class="comparison-text">TELD'den farklı olarak posterior anatomi kullanılır. Bu, cerrah için mikrocerrahiden gelen tecrübeyi doğrudan kullanma imkânı tanır. Familiar landmarks avantajı büyüktür.</div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-content">
+                    <div class="step-content-title">4. Ligamentum Flavum Açılması / Partial Laminotomi</div>
+
+                    <div class="video-placeholder">
+                        <div class="video-icon">🎬</div>
+                        <div class="video-text">Video Ekleyin</div>
+                    </div>
+
+                    <div class="description-box">
+                        <div class="section-title">Açıklama</div>
+                        <div class="section-text">
+                            Ligamentum flavum kaldırılır veya modifiye teknikle korunarak spinal kanala girilir. Partial laminotomi gerekebilir. UBE'nin geniş görüş açısı, flavumun kısmen korunmasına olanak tanır — bu postop stabiliteyi korur.
+                        </div>
+                    </div>
+
+                    <div class="pearl-box">
+                        <div class="pearl-label">💡 Pearl</div>
+                        <div class="pearl-text">Flavum korunabilir (modifiye teknik) — bu postop stabiliteyi korur. UBE'nin geniş görüş açısı sayesinde partial flavum rezeksiyonu ve tam flavum korunması her iki stratejiye izin verir.</div>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-label">⚠ Pitfall</div>
+                        <div class="pitfall-text">Agresif laminotomi → faset eklem hasarı → instabilite riski. Flavum rezeksiyonunda dural kese veya sinir kökü hasarı riski. Kontrollü ve minimal yaklaşım kritik.</div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-label">Uniportal'den Farkı</div>
+                        <div class="comparison-text">IELD'de flavum rezeksiyonu genelde zorunlu; biportal'de geniş görüş açısı sayesinde modifiye teknikle korunabilir. Bu postop stabiliteyi korur.</div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-content">
+                    <div class="step-content-title">5. Sinir Kökü İdentifikasyonu ve Retraksiyon</div>
+
+                    <div class="video-placeholder">
+                        <div class="video-icon">🎬</div>
+                        <div class="video-text">Video Ekleyin</div>
+                    </div>
+
+                    <div class="description-box">
+                        <div class="section-title">Açıklama</div>
+                        <div class="section-text">
+                            Sinir kökü ve dural kese tanınır. Geniş görüş açısı sayesinde güvenli retraksiyon yapılır. Sinir kökü, nazik retraktörle veya enstrüman burunuyla lateral basınçla repositiyone edilir. Hiperfleksiyon ve aşırı retraksiyon kaçınılır.
+                        </div>
+                    </div>
+
+                    <div class="pearl-box">
+                        <div class="pearl-label">💡 Pearl</div>
+                        <div class="pearl-text">Geniş görüş açısı + bağımsız enstrüman hareketi → güvenli retraksiyon. Working portal aracılığıyla sinir kökü kontrol edilirken, viewing portaldan sürekli görüş sağlanır. Bu kombinasyon nörolojik hasar riskini azaltır.</div>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-label">⚠ Pitfall</div>
+                        <div class="pitfall-text">Aşırı retraksiyon → postop nörolojik defisit (numbness, weakness). Sinir kökü anatomisi net olmadan agresif manipülasyon yapılırsa hasar kaçınılmazdır. Nazik hareket etmek zorunludur.</div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-label">Uniportal'den Farkı</div>
+                        <div class="comparison-text">Enstrümanlar bağımsız hareket ettiği için sinir kökünü retraktörle güvenle tutabilme mümkün. Uniportal'de tek portal sınırlaması nedeniyle retraksiyon açıları daha kısıtlıdır.</div>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-content">
+                    <div class="step-content-title">6. Disk Fragmanının Çıkarılması</div>
+
+                    <div class="video-placeholder">
+                        <div class="video-icon">🎬</div>
+                        <div class="video-text">Video Ekleyin</div>
+                    </div>
+
+                    <div class="description-box">
+                        <div class="section-title">Açıklama</div>
+                        <div class="section-text">
+                            Herniye disk fragmanı standart spinal cerrahisi aletleri (kerrison, pituiter, curette) ile çıkarılır. Bu biportal'in en büyük avantajlarından biridir. Enstrüman hareketi coaxial değil triangüle edilmiş şekilde yapılır.
+                        </div>
+                    </div>
+
+                    <div class="pearl-box">
+                        <div class="pearl-label">💡 Pearl</div>
+                        <div class="pearl-text">Konvansiyonel kerrison ve pituiter kullanabilme — daha etkin ve cerrah için tanıdık çalışma. UBE'nin standardize aletler kullanması learning curve'u ciddi şekilde kısaltır. Tüm spinal cerrahlar bu aletleri bilir.</div>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-label">⚠ Pitfall</div>
+                        <div class="pitfall-text">Disk mesafesine girerken endplate hasarına dikkat — nüks riskini artırır. Agresif kerrison kullanımı sağlam disk (non-degenerate disc) hasarına neden olabilir. Fragmana odaklanmak önemlidir.</div>
+                    </div>
+
+                    <div class="comparison-box">
+                        <div class="comparison-label">Uniportal'den Farkı</div>
+                        <div class="comparison-text">Uniportal'de özel endoskopik aletler zorunlu; biportal'de standart spinal cerrahı aletleri (kerrison, pituiter) yeterli. Bu cerrahın aşiniyetini artırır ve daha etkin disk çıkarma sağlar.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Biportal Endoskopik Lumbal Diskektomi Sunumu | Cerrahi Adım Dashboard | © 2026 Spinal Cerrahi Kongresi</p>
+        </footer>
+    </div>
+
+    <script>
+        const stepItems = document.querySelectorAll('.step-item');
+        const stepContents = document.querySelectorAll('.step-content');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+
+        function showStep(stepIndex) {
+            // Hide all steps
+            stepContents.forEach(content => content.classList.remove('active'));
+            stepItems.forEach(item => item.classList.remove('active'));
+
+            // Show selected step
+            stepContents[stepIndex].classList.add('active');
+            stepItems[stepIndex].classList.add('active');
+
+            // Update progress bar
+            const progress = ((stepIndex + 1) / stepContents.length) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `Adım ${stepIndex + 1} / ${stepContents.length}`;
+
+            // Scroll to top of right panel
+            document.querySelector('.right-panel').scrollTop = 0;
+        }
+
+        // Add click handlers to step items
+        stepItems.forEach((item, index) => {
+            item.addEventListener('click', () => showStep(index));
+        });
+
+        // Add click handlers to video placeholders
+        document.querySelectorAll('.video-placeholder').forEach((placeholder, index) => {
+            placeholder.addEventListener('click', () => {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'video/*';
+                input.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            // Replace placeholder with video element
+                            const video = document.createElement('video');
+                            video.src = event.target.result;
+                            video.controls = true;
+                            video.style.width = '100%';
+                            video.style.borderRadius = '8px';
+                            video.style.marginBottom = '20px';
+                            placeholder.replaceWith(video);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+                input.click();
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const currentIndex = Array.from(stepItems).findIndex(item => item.classList.contains('active'));
+            if (e.key === 'ArrowRight' && currentIndex < stepContents.length - 1) {
+                showStep(currentIndex + 1);
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                showStep(currentIndex - 1);
+            }
+        });
+
+        // Initialize
+        showStep(0);
+    </script>
+</body>
+</html>

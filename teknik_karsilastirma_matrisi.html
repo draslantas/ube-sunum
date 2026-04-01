@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBE vs IELD vs TELD — Teknik Karşılaştırması</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1628 0%, #0f1f35 100%);
+            color: #e0e8f0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b0c4de;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 50px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0f2538;
+        }
+
+        thead {
+            background: #0a1f35;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid #00d4ff;
+            position: relative;
+        }
+
+        th:nth-child(1) {
+            width: 25%;
+            color: #00d4ff;
+        }
+
+        th:nth-child(2) {
+            width: 25%;
+            color: #00d4ff;
+        }
+
+        th:nth-child(3) {
+            width: 25%;
+            color: #00d4ff;
+        }
+
+        th:nth-child(4) {
+            width: 25%;
+            background: linear-gradient(135deg, #1a4d5e 0%, #0f3a4a 100%);
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            border-left: 4px solid #00ff88;
+            border-bottom: 3px solid #00ff88;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #1a3a4a;
+            position: relative;
+            cursor: default;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: #1a3a4a;
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover td:nth-child(4) {
+            background: #2a5a6a;
+        }
+
+        td:nth-child(1) {
+            font-weight: 600;
+            color: #00d4ff;
+            background: #0a2838;
+        }
+
+        td:nth-child(4) {
+            background: linear-gradient(135deg, #1a3a4a 0%, #0f2838 100%);
+            border-left: 2px solid #00ff88;
+        }
+
+        td:nth-child(4) .advantage {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        td:nth-child(4) .caution {
+            color: #ffaa44;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        td:nth-child(4) .caution::before {
+            content: "⚠";
+            font-size: 1.1em;
+        }
+
+        td:nth-child(3) .disadvantage {
+            color: #ff6666;
+            font-weight: 500;
+        }
+
+        .tooltip-trigger {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted rgba(0, 212, 255, 0.5);
+            transition: border-color 0.2s ease;
+        }
+
+        .tooltip-trigger:hover {
+            border-bottom-color: #00d4ff;
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0a1f35;
+            color: #e0e8f0;
+            padding: 15px 18px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            min-width: 280px;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+            border: 1px solid #00d4ff;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, bottom 0.3s ease;
+            z-index: 100;
+            white-space: normal;
+            line-height: 1.5;
+        }
+
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: #00d4ff;
+        }
+
+        .tooltip-trigger:hover .tooltip {
+            opacity: 1;
+            bottom: calc(100% + 10px);
+            pointer-events: auto;
+        }
+
+        .source {
+            font-size: 0.75em;
+            color: #888;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .guideline-section {
+            margin-top: 60px;
+        }
+
+        .guideline-title {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        .guideline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .guideline-card {
+            background: linear-gradient(135deg, #0f2838 0%, #0a1f35 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-left-color 0.3s ease;
+        }
+
+        .guideline-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .guideline-card:nth-child(1) {
+            border-left-color: #ff6666;
+        }
+
+        .guideline-card:nth-child(1):hover {
+            border-left-color: #ff8888;
+            box-shadow: 0 10px 30px rgba(255, 100, 100, 0.2);
+        }
+
+        .guideline-card:nth-child(2) {
+            border-left-color: #ffaa44;
+        }
+
+        .guideline-card:nth-child(2):hover {
+            border-left-color: #ffbb66;
+            box-shadow: 0 10px 30px rgba(255, 170, 68, 0.2);
+        }
+
+        .guideline-card:nth-child(3) {
+            border-left-color: #00ff88;
+        }
+
+        .guideline-card:nth-child(3):hover {
+            border-left-color: #00ffaa;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .guideline-card h3 {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            color: #e0e8f0;
+        }
+
+        .guideline-card p {
+            color: #b0c4de;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.85em;
+            }
+
+            .tooltip {
+                min-width: 220px;
+                padding: 12px 15px;
+                font-size: 0.75em;
+            }
+
+            .guideline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Endoskopik Lomber Diskektomi — Teknik Karşılaştırması</h1>
+        <p class="subtitle">Biportal Endoscopic Lumbar Discectomy (UBE) vs Interlaminar (IELD) vs Transforaminal (TELD)</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parametre</th>
+                        <th>IELD</th>
+                        <th>TELD</th>
+                        <th>UBE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Portal sayısı</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                2 (ayrı görüntü + çalışma)
+                                <span class="tooltip">Viewing portal kranial, working portal kaudal — bu ayırım enstrüman bağımsızlığının temelidir</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Yaklaşım yolu</td>
+                        <td>Posterior — interlaminar pencere</td>
+                        <td>Lateral — foramen</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                Posterior — interlaminar pencere
+                                <span class="tooltip">IELD ile aynı posterior yaklaşım — mikrocerrahiden geçiş yapan cerrahlar için tanıdık anatomi</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Anestezi</td>
+                        <td>Lokal + sedation / Genel</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                Lokal (avantaj!)
+                                <span class="tooltip">TELD'in en büyük avantajlarından biri — uyanık hastada gerçek zamanlı nörolojik feedback</span>
+                            </span>
+                        </td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                Genel
+                                <span class="tooltip">Genel anestezi gerektirmesi bir dezavantaj — ancak kas gevşemesi daha iyi çalışma alanı sağlar</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Enstrüman hareketi</td>
+                        <td>Sınırlı (koaksiyel)</td>
+                        <td>Sınırlı (koaksiyel)</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Serbest (triangülasyon, bağımsız hareket)</span>
+                                <span class="tooltip">Ayrı portallar → enstrüman endoskoptan bağımsız hareket eder → mikrocerrahideki gibi serbest çalışma</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Görüş alanı</td>
+                        <td>Endoskop çapıyla sınırlı (~7 mm)</td>
+                        <td>Endoskop çapıyla sınırlı</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Geniş panoramik (30° endoskop, serbest hareket)</span>
+                                <span class="tooltip">30° endoskop serbest hareket ettiği için görüş alanı endoskop çapıyla sınırlı değil</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Konvansiyonel alet</td>
+                        <td>Hayır — özel endoskopik aletler</td>
+                        <td>Hayır</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Evet — kerrison, pituiter, bipolar</span>
+                                <span class="tooltip">Bu en pratik avantajlardan biri — mevcut alet setinizi kullanabilirsiniz, ek yatırım minimal</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Öğrenme eğrisi</td>
+                        <td>Dik (kesin CUSUM verisi sınırlı)</td>
+                        <td>Çok dik (kesin CUSUM verisi sınırlı)</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Orta (~23-45 vaka)</span>
+                                <span class="tooltip">CUSUM analizleri 23-45 vaka sonrası proficiency gösteriyor (Demirtaş & Özer 2025, Chen & Pei 2024)</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>İdeal endikasyon</td>
+                        <td>L4-5, L5-S1 parasentral herniasyon</td>
+                        <td>Foraminal/ekstraforaminal, üst lomber</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Geniş: santral/parasentral, stenoz, revizyon</span>
+                                <span class="tooltip">En geniş endikasyon yelpazesi — basit diskektomiden stenoz dekompresyonuna, hatta füzyona kadar</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Migre disk</td>
+                        <td>Zor</td>
+                        <td>Orta (aşağı iyi, yukarı zor)</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">İyi — geniş çalışma alanı</span>
+                                <span class="tooltip">Bağımsız enstrüman hareketi sayesinde migre fragmanlara ulaşmak çok daha kolay</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Bilateral dekompresyon</td>
+                        <td>Teknik olarak mümkün ama zor</td>
+                        <td>Uygun değil</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Mümkün (over-the-top tekniği)</span>
+                                <span class="tooltip">Unilateral yaklaşımla bilateral dekompresyon — stenoz cerrahisinde büyük avantaj</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Kalsifiye disk</td>
+                        <td>Zor (sınırlı alet)</td>
+                        <td>Orta</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">İyi — konvansiyonel alet avantajı</span>
+                                <span class="tooltip">Standart kerrison ile kalsifiye fragmanları çıkarmak endoskopik aletlerden çok daha etkin</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>İrrigasyon komplikasyonu</td>
+                        <td>Düşük</td>
+                        <td>Düşük</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="caution">Dikkat gerekli — dural yırtıkta risk ↑</span>
+                                <span class="tooltip">Sürekli irrigasyon + dural yırtık = ciddi komplikasyon riski. Dural yırtık fark edildiğinde irrigasyonu hemen kes! (Guo et al. 2026, Inzerillo et al. 2025)</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Nüks oranı</td>
+                        <td>Düşük</td>
+                        <td>
+                            <span class="disadvantage">Yüksek (OR ~2.0, Santipas 2026)</span>
+                        </td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">En düşük (RR 0.29, He 2023)</span>
+                                <span class="tooltip">He et al. 2023 meta-analizi: UBE'de PELD'e göre anlamlı olarak düşük nüks (RR: 0.29, p=0.03)</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Ekipman maliyeti</td>
+                        <td>Yüksek (özel endoskop sistemi)</td>
+                        <td>Yüksek</td>
+                        <td>
+                            <span class="tooltip-trigger">
+                                <span class="advantage">Düşük (standart artroskopi sistemi)</span>
+                                <span class="tooltip">Standart 30° artroskopi endoskopu + konvansiyonel spinal aletler — özel endoskop sistemi gerektirmez</span>
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="guideline-section">
+            <h2 class="guideline-title">Endikasyon Rehberi</h2>
+            <div class="guideline-grid">
+                <div class="guideline-card">
+                    <h3>Interlaminar Endoscopic Lumbar Discectomy (IELD)</h3>
+                    <p>
+                        Basit parasentral herniasyon (L4-5, L5-S1 seviyeleri), lokal anestezi gerekli ise, daha önce interlaminar endoskopi deneyimi var ise
+                    </p>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>Transforaminal Endoscopic Lumbar Discectomy (TELD)</h3>
+                    <p>
+                        Foraminal/ekstraforaminal herniasyon, üst lomber seviyeler (L1-L3), uyanık cerrahi isteniyorsa, lokal anestezi avantajı tercih ediliyorsa
+                    </p>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>Biportal Endoscopic Lumbar Discectomy (UBE)</h3>
+                    <p>
+                        Kompleks patoloji (migre disk, kalsifiye disk), stenoz dekompresyon, revizyon cerrahisi, bilateral dekompresyon, mikrocerrahiden geçiş yapan cerrah, geniş vizüalisasyon tercih eden operatör
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

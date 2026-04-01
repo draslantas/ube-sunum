@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Yerleşim Rehberi - UBE Cerrahisi</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0a1628 0%, #0f1f35 100%);
+            color: #e0e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #00d4ff;
+            padding-bottom: 16px;
+        }
+        h1 { font-size: 26px; color: #00d4ff; text-shadow: 0 0 20px rgba(0,212,255,0.3); margin-bottom: 6px; }
+        .subtitle { font-size: 13px; color: #a0b0c0; }
+
+        .controls {
+            display: flex; justify-content: center; gap: 12px;
+            margin-bottom: 24px; flex-wrap: wrap; align-items: center;
+        }
+        .controls label { font-size: 11px; color: #80909f; text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+        .tech-btn {
+            padding: 8px 18px; border: 2px solid; background: transparent;
+            border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.25s;
+        }
+        .tech-btn:hover { transform: translateY(-1px); }
+        .tech-btn[data-tech="ield"] { color: #00d4ff; border-color: #00d4ff; }
+        .tech-btn[data-tech="teld"] { color: #ff8c00; border-color: #ff8c00; }
+        .tech-btn[data-tech="ube"]  { color: #00ff88; border-color: #00ff88; }
+        .tech-btn.on { background: rgba(255,255,255,0.12); box-shadow: 0 0 14px currentColor; }
+        .tech-btn.off { opacity: 0.35; }
+
+        .main { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+        .viz {
+            flex: 1 1 700px; background: rgba(10,22,40,0.85);
+            border: 1px solid #1a3a5f; border-radius: 10px; padding: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .sidebar {
+            flex: 0 0 300px; display: flex; flex-direction: column; gap: 16px;
+        }
+        .panel {
+            background: rgba(15,31,53,0.9); border: 1px solid #1a3a5f;
+            border-radius: 10px; padding: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+        .panel-title {
+            font-size: 13px; font-weight: 700; color: #00d4ff;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+        }
+        .leg { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.5; }
+        .leg-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; box-shadow: 0 0 8px currentColor; }
+
+        #tooltip {
+            position: fixed; background: rgba(8,18,34,0.97); border: 2px solid;
+            border-radius: 8px; padding: 14px 16px; max-width: 300px; font-size: 12px;
+            z-index: 1000; box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+            display: none; line-height: 1.55; pointer-events: none;
+        }
+        #tooltip.show { display: block; }
+        #tooltip h3 { font-size: 13px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        #tooltip dt { font-weight: 700; color: #d0d8e0; margin-top: 6px; }
+        #tooltip dd { color: #a8b8c8; margin-left: 0; }
+
+        .forgiveness {
+            background: rgba(15,31,53,0.8); border: 1px solid #1a3a5f;
+            border-radius: 10px; padding: 20px; margin-top: 24px;
+        }
+        .forgiveness h2 { font-size: 15px; color: #00ff88; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .forgiveness p { font-size: 13px; color: #c0c8d0; line-height: 1.7; margin-bottom: 8px; }
+        .hl { color: #00d4ff; font-weight: 600; }
+
+        /* SVG */
+        .anat { fill: none; stroke: #3a5f8f; stroke-width: 1.8; }
+        .anat-fill { fill: rgba(58,95,143,0.12); stroke: #3a5f8f; stroke-width: 1.8; }
+        .lbl { font-family: inherit; pointer-events: none; }
+        .portal { cursor: pointer; transition: opacity 0.35s; }
+        .portal:hover { filter: brightness(1.4) drop-shadow(0 0 6px currentColor); }
+        .dash { stroke-dasharray: 4,3; }
+
+        footer { text-align: center; margin-top: 30px; padding-top: 14px; border-top: 1px solid #1a3a5f; color: #5a6a7a; font-size: 11px; }
+
+        @media (max-width: 960px) {
+            .main { flex-direction: column; }
+            .sidebar { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; }
+            .sidebar .panel { flex: 1 1 280px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Portal Yerleşim Rehberi — L4-L5 Seviyesi</h1>
+        <p class="subtitle">IELD · TELD · UBE Portal Noktalarının Anatomik Karşılaştırması (Posterior Görünüm)</p>
+    </header>
+
+    <div class="controls">
+        <label>Göster / Gizle:</label>
+        <button class="tech-btn on" data-tech="ield">IELD</button>
+        <button class="tech-btn on" data-tech="teld">TELD</button>
+        <button class="tech-btn on" data-tech="ube">UBE</button>
+    </div>
+
+    <div class="main">
+        <div class="viz">
+            <svg id="svg" viewBox="0 0 900 1050" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="arCyan"  markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#00d4ff"/></marker>
+                    <marker id="arOrange" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#ff8c00"/></marker>
+                    <marker id="arGreen" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#00ff88"/></marker>
+                    <filter id="gCyan"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00d4ff" flood-opacity="0.6"/></filter>
+                    <filter id="gOrange"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ff8c00" flood-opacity="0.6"/></filter>
+                    <filter id="gGreen"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00ff88" flood-opacity="0.6"/></filter>
+                </defs>
+
+                <!-- Center X = 450 -->
+                <!-- Midline reference -->
+                <line x1="450" y1="20" x2="450" y2="980" stroke="#1a2f4f" stroke-width="1" stroke-dasharray="2,8"/>
+
+                <!-- ═══════════ L4 VERTEBRA (top: y 60–340) ═══════════ -->
+                <g id="g-L4">
+                    <!-- Spinous process -->
+                    <path d="M440,60 L450,25 L460,60" class="anat-fill"/>
+                    <!-- Laminae -->
+                    <path d="M380,110 Q400,80 440,60 L460,60 Q500,80 520,110 L520,190 Q500,200 480,210 L420,210 Q400,200 380,190 Z" class="anat-fill"/>
+                    <!-- Pedicles -->
+                    <rect x="355" y="210" width="35" height="55" rx="5" class="anat-fill"/>
+                    <rect x="510" y="210" width="35" height="55" rx="5" class="anat-fill"/>
+                    <!-- Vertebral body -->
+                    <rect x="370" y="265" width="160" height="80" rx="14" class="anat-fill"/>
+                    <!-- Transverse processes -->
+                    <rect x="235" y="180" width="100" height="20" rx="7" class="anat-fill"/>
+                    <rect x="565" y="180" width="100" height="20" rx="7" class="anat-fill"/>
+                    <!-- Superior articular facets -->
+                    <ellipse cx="340" cy="120" rx="18" ry="26" class="anat-fill"/>
+                    <ellipse cx="560" cy="120" rx="18" ry="26" class="anat-fill"/>
+                    <!-- Inferior articular facets -->
+                    <ellipse cx="348" cy="260" rx="16" ry="22" class="anat-fill"/>
+                    <ellipse cx="552" cy="260" rx="16" ry="22" class="anat-fill"/>
+
+                    <!-- Labels — positioned clearly outside structures -->
+                    <text x="450" y="18" text-anchor="middle" class="lbl" style="font-size:14px; fill:#8aafcf; font-weight:700;">L4</text>
+                    <text x="450" y="155" text-anchor="middle" class="lbl" style="font-size:10px; fill:#5a7898;">Lamina</text>
+                    <text x="450" y="312" text-anchor="middle" class="lbl" style="font-size:10px; fill:#5a7898;">Body</text>
+                    <text x="275" y="172" text-anchor="middle" class="lbl" style="font-size:9px; fill:#4a6888;">TP</text>
+                    <text x="625" y="172" text-anchor="middle" class="lbl" style="font-size:9px; fill:#4a6888;">TP</text>
+                </g>
+
+                <!-- ═══════════ L4-L5 INTERSPACE (y 350–550) ═══════════ -->
+                <g id="g-interspace">
+                    <!-- Disc -->
+                    <rect x="385" y="365" width="130" height="30" rx="10" fill="rgba(140,70,70,0.2)" stroke="#7a4a4a" stroke-width="1.2"/>
+                    <text x="450" y="385" text-anchor="middle" class="lbl" style="font-size:10px; fill:#a07070;">Disk L4-L5</text>
+
+                    <!-- Interlaminar window zone (light dashed rectangle) -->
+                    <rect x="370" y="350" width="160" height="200" rx="8" fill="rgba(255,255,255,0.02)" stroke="#2a4a6f" stroke-width="1" stroke-dasharray="6,4"/>
+                    <text x="450" y="540" text-anchor="middle" class="lbl" style="font-size:10px; fill:#3a6a98;">L4-L5 İnterlaminar Pencere</text>
+
+                    <!-- Neural foramen LEFT -->
+                    <ellipse cx="280" cy="450" rx="28" ry="45" fill="none" stroke="#3a5a7f" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <text x="280" y="510" text-anchor="middle" class="lbl" style="font-size:9px; fill:#4a6888;">Foramen</text>
+
+                    <!-- Neural foramen RIGHT -->
+                    <ellipse cx="620" cy="450" rx="28" ry="45" fill="none" stroke="#3a5a7f" stroke-width="1.2" stroke-dasharray="3,3"/>
+                    <text x="620" y="510" text-anchor="middle" class="lbl" style="font-size:9px; fill:#4a6888;">Foramen</text>
+                </g>
+
+                <!-- ═══════════ L5 VERTEBRA (top: y 560–840) ═══════════ -->
+                <g id="g-L5">
+                    <!-- Spinous process -->
+                    <path d="M440,560 L450,525 L460,560" class="anat-fill"/>
+                    <!-- Laminae -->
+                    <path d="M380,610 Q400,580 440,560 L460,560 Q500,580 520,610 L520,690 Q500,700 480,710 L420,710 Q400,700 380,690 Z" class="anat-fill"/>
+                    <!-- Pedicles -->
+                    <rect x="355" y="710" width="35" height="55" rx="5" class="anat-fill"/>
+                    <rect x="510" y="710" width="35" height="55" rx="5" class="anat-fill"/>
+                    <!-- Vertebral body -->
+                    <rect x="370" y="765" width="160" height="80" rx="14" class="anat-fill"/>
+                    <!-- Transverse processes -->
+                    <rect x="235" y="680" width="100" height="20" rx="7" class="anat-fill"/>
+                    <rect x="565" y="680" width="100" height="20" rx="7" class="anat-fill"/>
+                    <!-- Superior articular facets -->
+                    <ellipse cx="340" cy="620" rx="18" ry="26" class="anat-fill"/>
+                    <ellipse cx="560" cy="620" rx="18" ry="26" class="anat-fill"/>
+                    <!-- Inferior articular facets -->
+                    <ellipse cx="348" cy="760" rx="16" ry="22" class="anat-fill"/>
+                    <ellipse cx="552" cy="760" rx="16" ry="22" class="anat-fill"/>
+
+                    <!-- Labels -->
+                    <text x="450" y="518" text-anchor="middle" class="lbl" style="font-size:14px; fill:#8aafcf; font-weight:700;">L5</text>
+                    <text x="450" y="655" text-anchor="middle" class="lbl" style="font-size:10px; fill:#5a7898;">Lamina</text>
+                    <text x="450" y="812" text-anchor="middle" class="lbl" style="font-size:10px; fill:#5a7898;">Body</text>
+                </g>
+
+                <text x="30" y="960" class="lbl" style="font-size:12px; fill:#4a6888;">POSTERIOR VIEW</text>
+                <text x="870" y="960" text-anchor="end" class="lbl" style="font-size:10px; fill:#3a5a78;">Sol = Hastanın solu</text>
+
+                <!-- ═══════════ IELD PORTAL ═══════════ -->
+                <!-- Positioned at interlaminar window, slightly right of midline -->
+                <g id="layer-ield" class="tech-layer">
+                    <!-- Portal dot at center of interlaminar space -->
+                    <g class="portal" data-info="ield-portal">
+                        <circle cx="460" cy="440" r="22" fill="none" stroke="#00d4ff" stroke-width="1.5" class="dash" opacity="0.3" filter="url(#gCyan)"/>
+                        <circle cx="460" cy="440" r="12" fill="none" stroke="#00d4ff" stroke-width="2.5"/>
+                        <circle cx="460" cy="440" r="5" fill="#00d4ff"/>
+                    </g>
+                    <!-- Coaxial approach arrow from above -->
+                    <line x1="460" y1="350" x2="460" y2="425" stroke="#00d4ff" stroke-width="1.5" class="dash" marker-end="url(#arCyan)" opacity="0.6"/>
+                    <!-- Endoscope icon above -->
+                    <rect x="453" y="335" width="14" height="20" rx="3" fill="none" stroke="#00d4ff" stroke-width="1.2" opacity="0.5"/>
+                    <circle cx="460" cy="342" r="3" fill="#00d4ff" opacity="0.5"/>
+
+                    <!-- Label — placed to the RIGHT with leader line -->
+                    <line x1="475" y1="440" x2="680" y2="400" stroke="#00d4ff" stroke-width="0.8" opacity="0.35"/>
+                    <g transform="translate(685,385)">
+                        <rect x="0" y="0" width="170" height="52" rx="6" fill="rgba(0,212,255,0.08)" stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
+                        <text x="85" y="18" text-anchor="middle" class="lbl" style="font-size:13px; fill:#00d4ff; font-weight:700;">IELD Portal</text>
+                        <text x="85" y="33" text-anchor="middle" class="lbl" style="font-size:9px; fill:#6aa8cc;">Tek portal · Koaksiyel</text>
+                        <text x="85" y="45" text-anchor="middle" class="lbl" style="font-size:9px; fill:#6aa8cc;">İnterlaminar pencereden giriş</text>
+                    </g>
+                </g>
+
+                <!-- ═══════════ TELD PORTAL ═══════════ -->
+                <!-- Positioned at neural foramen, LEFT side, lateral approach -->
+                <g id="layer-teld" class="tech-layer">
+                    <!-- Portal dot at left foramen -->
+                    <g class="portal" data-info="teld-portal">
+                        <circle cx="280" cy="450" r="22" fill="none" stroke="#ff8c00" stroke-width="1.5" class="dash" opacity="0.3" filter="url(#gOrange)"/>
+                        <circle cx="280" cy="450" r="12" fill="none" stroke="#ff8c00" stroke-width="2.5"/>
+                        <circle cx="280" cy="450" r="5" fill="#ff8c00"/>
+                    </g>
+                    <!-- Lateral approach arrow from far left -->
+                    <line x1="120" y1="450" x2="265" y2="450" stroke="#ff8c00" stroke-width="1.5" class="dash" marker-end="url(#arOrange)" opacity="0.6"/>
+                    <!-- Kambin triangle small hint -->
+                    <path d="M267,428 L293,428 L280,448 Z" fill="none" stroke="#ff8c00" stroke-width="1" opacity="0.3"/>
+
+                    <!-- Label — placed to the LEFT with leader line -->
+                    <line x1="258" y1="450" x2="105" y2="500" stroke="#ff8c00" stroke-width="0.8" opacity="0.35"/>
+                    <g transform="translate(0,485)">
+                        <rect x="0" y="0" width="155" height="66" rx="6" fill="rgba(255,140,0,0.08)" stroke="#ff8c00" stroke-width="1" opacity="0.6"/>
+                        <text x="78" y="18" text-anchor="middle" class="lbl" style="font-size:13px; fill:#ff8c00; font-weight:700;">TELD Portal</text>
+                        <text x="78" y="33" text-anchor="middle" class="lbl" style="font-size:9px; fill:#cc9a50;">Tek portal · Lateral yaklaşım</text>
+                        <text x="78" y="45" text-anchor="middle" class="lbl" style="font-size:9px; fill:#cc9a50;">Foramen (Kambin △) üzerinden</text>
+                        <text x="78" y="57" text-anchor="middle" class="lbl" style="font-size:9px; fill:#cc9a50;">giriş</text>
+                    </g>
+                </g>
+
+                <!-- ═══════════ UBE PORTALS ═══════════ -->
+                <!-- Two portals: viewing (cranial, near L4 lamina bottom) and working (caudal, near L5 lamina top) -->
+                <!-- Both on LEFT paramedian, unilateral -->
+                <g id="layer-ube" class="tech-layer">
+
+                    <!-- ── Viewing Portal (cranial) ── -->
+                    <!-- Y ~355 = just below L4 lamina / at top of interspace -->
+                    <g class="portal" data-info="ube-viewing">
+                        <circle cx="415" cy="355" r="20" fill="none" stroke="#00ff88" stroke-width="1.5" class="dash" opacity="0.3" filter="url(#gGreen)"/>
+                        <circle cx="415" cy="355" r="11" fill="none" stroke="#00ff88" stroke-width="2.5"/>
+                        <circle cx="415" cy="355" r="4.5" fill="#00ff88"/>
+                    </g>
+                    <!-- Label — upper LEFT with leader -->
+                    <line x1="400" y1="345" x2="115" y2="280" stroke="#00ff88" stroke-width="0.8" opacity="0.35"/>
+                    <g transform="translate(0,256)">
+                        <rect x="0" y="0" width="160" height="52" rx="6" fill="rgba(0,255,136,0.06)" stroke="#00ff88" stroke-width="1" opacity="0.6"/>
+                        <text x="80" y="18" text-anchor="middle" class="lbl" style="font-size:12px; fill:#00ff88; font-weight:700;">Viewing Portal</text>
+                        <text x="80" y="33" text-anchor="middle" class="lbl" style="font-size:9px; fill:#50cc88;">Endoskop (30°) · Kranial</text>
+                        <text x="80" y="45" text-anchor="middle" class="lbl" style="font-size:9px; fill:#50cc88;">L4 lamina alt kenarı hizası</text>
+                    </g>
+
+                    <!-- ── Working Portal (caudal) ── -->
+                    <!-- Y ~545 = just above L5 lamina / at bottom of interspace -->
+                    <g class="portal" data-info="ube-working">
+                        <circle cx="410" cy="545" r="20" fill="none" stroke="#00ff88" stroke-width="1.5" class="dash" opacity="0.3" filter="url(#gGreen)"/>
+                        <circle cx="410" cy="545" r="11" fill="none" stroke="#00ff88" stroke-width="2.5"/>
+                        <circle cx="410" cy="545" r="4.5" fill="#00ff88"/>
+                    </g>
+                    <!-- Label — lower LEFT with leader -->
+                    <line x1="398" y1="555" x2="115" y2="640" stroke="#00ff88" stroke-width="0.8" opacity="0.35"/>
+                    <g transform="translate(0,622)">
+                        <rect x="0" y="0" width="160" height="52" rx="6" fill="rgba(0,255,136,0.06)" stroke="#00ff88" stroke-width="1" opacity="0.6"/>
+                        <text x="80" y="18" text-anchor="middle" class="lbl" style="font-size:12px; fill:#00ff88; font-weight:700;">Working Portal</text>
+                        <text x="80" y="33" text-anchor="middle" class="lbl" style="font-size:9px; fill:#50cc88;">Enstrüman · Kaudal</text>
+                        <text x="80" y="45" text-anchor="middle" class="lbl" style="font-size:9px; fill:#50cc88;">L5 lamina üst kenarı hizası</text>
+                    </g>
+
+                    <!-- ── Triangulation lines ── -->
+                    <!-- Both converge on target point in middle of interspace -->
+                    <line x1="415" y1="368" x2="430" y2="430" stroke="#00ff88" stroke-width="1.5" class="dash" opacity="0.4" marker-end="url(#arGreen)"/>
+                    <line x1="410" y1="532" x2="428" y2="452" stroke="#00ff88" stroke-width="1.5" class="dash" opacity="0.4" marker-end="url(#arGreen)"/>
+                    <!-- Target convergence -->
+                    <ellipse cx="432" cy="442" rx="12" ry="9" fill="rgba(0,255,136,0.06)" stroke="#00ff88" stroke-width="1" class="dash" opacity="0.4"/>
+
+                    <!-- Distance bracket on far left -->
+                    <line x1="185" y1="355" x2="185" y2="545" stroke="#00ff88" stroke-width="0.8" opacity="0.3"/>
+                    <line x1="180" y1="355" x2="190" y2="355" stroke="#00ff88" stroke-width="0.8" opacity="0.3"/>
+                    <line x1="180" y1="545" x2="190" y2="545" stroke="#00ff88" stroke-width="0.8" opacity="0.3"/>
+                    <text x="183" y="455" text-anchor="end" class="lbl" style="font-size:11px; fill:#00ff88; font-weight:600;">~2-3 cm</text>
+
+                    <!-- Triangulation label on RIGHT side -->
+                    <line x1="445" y1="442" x2="690" y2="480" stroke="#00ff88" stroke-width="0.6" opacity="0.25"/>
+                    <text x="695" y="475" class="lbl" style="font-size:10px; fill:#00ff88;">Hedef: Triangülasyon noktası</text>
+                    <text x="695" y="490" class="lbl" style="font-size:9px; fill:#50aa78;">(Disk / spinal kanal)</text>
+                </g>
+
+                <!-- UBE pulse animation -->
+                <g id="ube-pulse" class="tech-layer" data-tech="ube" style="pointer-events:none;">
+                    <circle cx="432" cy="442" r="10" fill="none" stroke="#00ff88" stroke-width="0.8" opacity="0">
+                        <animate attributeName="r" values="10;28;10" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+            </svg>
+        </div>
+
+        <!-- ============ SIDEBAR ============ -->
+        <div class="sidebar">
+            <div class="panel">
+                <div class="panel-title">Teknik Renklendirmesi</div>
+                <div class="leg">
+                    <div class="leg-dot" style="background:#00d4ff; color:#00d4ff;"></div>
+                    <div><b style="color:#00d4ff;">IELD</b> — İnterlaminar Endoskopik<br/>Tek portal, koaksiyel, interlaminar pencereden posterior giriş</div>
+                </div>
+                <div class="leg">
+                    <div class="leg-dot" style="background:#ff8c00; color:#ff8c00;"></div>
+                    <div><b style="color:#ff8c00;">TELD</b> — Transforaminal Endoskopik<br/>Tek portal, lateral giriş, foramen (Kambin △) üzerinden</div>
+                </div>
+                <div class="leg">
+                    <div class="leg-dot" style="background:#00ff88; color:#00ff88;"></div>
+                    <div><b style="color:#00ff88;">UBE</b> — Biportal Endoskopik<br/>İki ayrı portal (viewing + working), aynı taraf, ~2-3 cm mesafe</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">Anatomik Notlar</div>
+                <div style="font-size:12px; line-height:1.6; color:#b0b8c0;">
+                    <p style="margin-bottom:8px;"><b style="color:#d0d8e0;">Hedef alan:</b> L4-L5 interlaminar pencere — disk hernisi ve spinal kanal dekompresyonu</p>
+                    <p style="margin-bottom:8px;"><b style="color:#d0d8e0;">IELD:</b> İnterlaminar pencereden doğrudan posterior giriş. Flavum kaldırılarak spinal kanala ulaşılır.</p>
+                    <p style="margin-bottom:8px;"><b style="color:#d0d8e0;">TELD:</b> Kambin üçgeni üzerinden foramene lateral giriş. Foraminal patolojilerde avantajlı.</p>
+                    <p><b style="color:#d0d8e0;">UBE:</b> Her iki portal posterior/paramedian. Viewing portal L4 lamina altı, working portal L5 lamina üstü hizasında. Unilateral (aynı taraf).</p>
+                </div>
+            </div>
+
+            <div class="panel" id="info-card">
+                <div class="panel-title">Portal Detayı</div>
+                <div id="info-body" style="font-size:12px; line-height:1.6; color:#a8b8c8;">
+                    Detay görmek için SVG üzerindeki herhangi bir portal noktasına tıklayın.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="forgiveness">
+        <h2>Forgiveness Margin — UBE'nin Yapısal Avantajı</h2>
+        <p>
+            IELD ve TELD tekniklerinde <span class="hl">tek bir portal noktası</span> cerrahinin tüm görüntüleme ve enstrümantasyon ihtiyacını karşılamalıdır.
+            Bu noktanın milimetrik düzeyde doğru yerleştirilmesi kritik önemdedir.
+        </p>
+        <p>
+            Biportal yaklaşımda ise <span class="hl">iki ayrı portal (~2-3 cm mesafe)</span> kullanıldığı için:
+        </p>
+        <p>
+            ✓ Portallar arası mesafe ayarlanabilir — "hedefi kaçırma" riski azalır<br/>
+            ✓ Triangülasyon sayesinde enstrümanlar bağımsız hareket eder<br/>
+            ✓ Farklı açılardan yaklaşım — migre/kalsifiye disk fragmanlarına daha kolay ulaşım<br/>
+            ✓ Her portal 2-3 mm toleransla yerleştirilebilir; toplam hata bütçesi uniportaldan geniş<br/>
+            ✓ <span class="hl">Mikrocerrahiden geçiş yapan cerrahlar</span> için tanıdık posterior anatomi ve standart enstrümanlar
+        </p>
+        <p style="color:#8898a8; font-style:italic;">
+            Ref: Ahn &amp; Lee (2023), Expert Review of Medical Devices
+        </p>
+    </div>
+
+    <footer>
+        Biportal Endoskopik Lomber Diskektomi Sunumu — Portal Yerleşim Rehberi<br/>
+        Ali Kaplan, MD | Minimal İnvaziv Spinal Cerrahi Kursu — 5 Nisan 2026 | İstanbul Aydın Üniversitesi
+    </footer>
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+// Toggle buttons
+document.querySelectorAll('.tech-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        btn.classList.toggle('on');
+        btn.classList.toggle('off');
+        const tech = btn.dataset.tech;
+        const vis = btn.classList.contains('on');
+        document.querySelectorAll(`#layer-${tech}, [data-tech="${tech}"]`).forEach(el => {
+            el.style.opacity = vis ? '1' : '0';
+            el.style.pointerEvents = vis ? 'auto' : 'none';
+        });
+    });
+});
+
+// Portal info data
+const D = {
+    'ield-portal': {
+        title: 'IELD — İnterlaminar Endoskopik Diskektomi',
+        color: '#00d4ff',
+        rows: [
+            ['Portal', 'Tek portal (viewing + working koaksiyel)'],
+            ['Konum', 'L4-L5 interlaminar pencere, midline veya hafif paramedian'],
+            ['Yaklaşım', 'Posterior — ligamentum flavum kaldırılarak giriş'],
+            ['Enstrüman', 'Özel endoskopik aletler (koaksiyel çalışma kanalı)'],
+            ['Avantaj', 'Tanıdık posterior anatomi, L4-5/L5-S1 parasentral hernilerde etkili'],
+            ['Dezavantaj', 'Koaksiyel kısıt → triangülasyon yok, dar görüş alanı (~7 mm)']
+        ]
+    },
+    'teld-portal': {
+        title: 'TELD — Transforaminal Endoskopik Diskektomi',
+        color: '#ff8c00',
+        rows: [
+            ['Portal', 'Tek portal (lateral, koaksiyel)'],
+            ['Konum', 'L4-L5 nöral foramen, Kambin üçgeni'],
+            ['Yaklaşım', 'Lateral — floroskopi eşliğinde ~30-45° açı'],
+            ['Enstrüman', 'Özel endoskopik aletler'],
+            ['Avantaj', 'Foraminal/ekstraforaminal hernilerde ideal, lokal anestezi uygulanabilir'],
+            ['Dezavantaj', 'Çok dik öğrenme eğrisi (~60-100 vaka), L5-S1\'de iliac crest engeli']
+        ]
+    },
+    'ube-viewing': {
+        title: 'UBE — Viewing Portal (Kranial)',
+        color: '#00ff88',
+        rows: [
+            ['Fonksiyon', '30° endoskop taşır — görüntüleme portalı'],
+            ['Konum', 'L4 lamina alt kenarı hizası, midline\'dan ~1 cm lateral (ipsilateral)'],
+            ['İnsizyon', '~8 mm'],
+            ['İrrigasyon', 'Salin giriş yolu — sürekli irrigasyon bu portaldan sağlanır'],
+            ['Fark', 'Enstrümandan bağımsız → cerrah görüntüyü enstrüman hareketinden ayırabilir'],
+            ['Not', 'Working portal ile aynı tarafta, ~2-3 cm kranial konumda']
+        ]
+    },
+    'ube-working': {
+        title: 'UBE — Working Portal (Kaudal)',
+        color: '#00ff88',
+        rows: [
+            ['Fonksiyon', 'Cerrahi enstrüman portalı — kerrison, pituiter, bipolar, retraktör'],
+            ['Konum', 'L5 lamina üst kenarı hizası, midline\'dan ~1-1.5 cm lateral (ipsilateral)'],
+            ['İnsizyon', '~8 mm'],
+            ['İrrigasyon', 'Salin çıkış yolu — akışkan bu portaldan drene olur'],
+            ['Avantaj', 'Standart spinal cerrahi aletler kullanılabilir — özel set gerekmez'],
+            ['Not', 'Viewing portal ile triangülasyon açısı oluşturur → serbest enstrüman hareketi']
+        ]
+    }
+};
+
+document.querySelectorAll('.portal').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = el.dataset.info;
+        const d = D[key];
+        if (!d) return;
+
+        // Update sidebar card
+        const card = document.getElementById('info-card');
+        card.style.borderColor = d.color;
+        card.querySelector('.panel-title').style.color = d.color;
+        card.querySelector('.panel-title').textContent = d.title;
+        let html = '<dl style="margin:0;">';
+        d.rows.forEach(([dt, dd]) => {
+            html += `<dt style="font-weight:700; color:#d0d8e0; margin-top:6px;">${dt}:</dt><dd style="margin-left:0; color:#a8b8c8;">${dd}</dd>`;
+        });
+        html += '</dl>';
+        document.getElementById('info-body').innerHTML = html;
+
+        // Floating tooltip
+        const tt = document.getElementById('tooltip');
+        tt.style.borderColor = d.color;
+        tt.innerHTML = `<h3 style="color:${d.color}">${d.title}</h3>` + html;
+        tt.classList.add('show');
+        tt.style.left = Math.min(e.clientX + 16, window.innerWidth - 320) + 'px';
+        tt.style.top = Math.min(e.clientY - 20, window.innerHeight - 300) + 'px';
+        clearTimeout(window._t);
+        window._t = setTimeout(() => tt.classList.remove('show'), 6000);
+    });
+});
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.portal')) document.getElementById('tooltip').classList.remove('show');
+});
+</script>
+</body>
+</html>
